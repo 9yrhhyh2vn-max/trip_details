@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+  --ink: #f7f7f7;
+  --muted: #a8acb3;
+  --line: #292c34;
+  --paper: #101116;
+  --field: #171920;
+  --accent: #e0002a;
+  --accent-strong: #ff3153;
+  --sun: #e0002a;
+  --rose: #ff3153;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.42);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0.96)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=80") center / cover fixed;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+  font-weight: 750;
+}
+
+button:hover {
+  background: var(--accent-strong);
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.composer,
+.feed-wrap {
+  border: 1px solid rgba(217, 227, 220, 0.9);
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.composer {
+  position: sticky;
+  top: 24px;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #050505 url("/icon.svg") center / cover no-repeat;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.65rem;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.brand p,
+.feed-head span,
+.post-time,
+.comments {
+  color: var(--muted);
+}
+
+.post-form,
+.comment-form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 12px 13px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(28, 124, 107, 0.14);
+}
+
+.feed-wrap {
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.feed-head {
+  min-height: 68px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.feed {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+
+.post {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  background: var(--paper);
+}
+
+.post-image {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #dce9e0, #f8dca0);
+}
+
+.post-image[src=""] {
+  display: none;
+}
+
+.post-image[src=""] + .post-body {
+  grid-column: 1 / -1;
+}
+
+.post-body {
+  min-width: 0;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.post-author {
+  font-size: 1.02rem;
+}
+
+.post-message {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+}
+
+.like-button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: #ffffff;
+  background: #2a1118;
+}
+
+.like-button:hover {
+  background: #3a1720;
+}
+
+.comments {
+  display: grid;
+  gap: 8px;
+  font-size: 0.94rem;
+}
+
+.comment {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #171920;
+  overflow-wrap: anywhere;
+}
+
+.comment strong {
+  color: var(--ink);
+}
+
+.comment-form {
+  grid-template-columns: minmax(96px, 0.6fr) minmax(150px, 1.4fr) 84px;
+}
+
+@media (max-width: 820px) {
+  .shell {
+    grid-template-columns: 1fr;
+    width: min(100% - 20px, 620px);
+    padding: 10px 0;
+  }
+
+  .composer {
+    position: static;
+  }
+
+  .post,
+  .comment-form {
+    grid-template-columns: 1fr;
+  }
+
+  .post-image {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .feed-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

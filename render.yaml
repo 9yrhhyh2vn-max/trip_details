@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: travel-wall
+    runtime: ruby
+    plan: free
+    buildCommand: bundle install
+    startCommand: ruby server.rb
+    healthCheckPath: /health
+    envVars:
+      - key: BIND
+        value: 0.0.0.0

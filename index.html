@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Travel Wall">
+    <title>Travel Wall</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="composer" aria-label="Create a post">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h1>Travel Wall</h1>
+            <p id="connection">Connecting live...</p>
+          </div>
+        </div>
+
+        <form id="post-form" class="post-form">
+          <label>
+            <span>Your name</span>
+            <input id="author" name="author" autocomplete="name" placeholder="Guest">
+          </label>
+          <label>
+            <span>Share something</span>
+            <textarea id="message" name="message" rows="4" required placeholder="What should everyone see?"></textarea>
+          </label>
+          <label>
+            <span>Photo URL</span>
+            <input id="image" name="image" type="url" placeholder="https://...">
+          </label>
+          <button type="submit">Post live</button>
+        </form>
+      </section>
+
+      <section class="feed-wrap" aria-label="Live feed">
+        <div class="feed-head">
+          <h2>Live from everyone</h2>
+          <span id="count">0 posts</span>
+        </div>
+        <div id="feed" class="feed" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="post-template">
+      <article class="post">
+        <img class="post-image" alt="">
+        <div class="post-body">
+          <div class="post-meta">
+            <strong class="post-author"></strong>
+            <time class="post-time"></time>
+          </div>
+          <p class="post-message"></p>
+          <div class="actions">
+            <button class="like-button" type="button"></button>
+          </div>
+          <div class="comments"></div>
+          <form class="comment-form">
+            <input name="author" autocomplete="name" placeholder="Your name">
+            <input name="message" required placeholder="Write a reply">
+            <button type="submit">Reply</button>
+          </form>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
